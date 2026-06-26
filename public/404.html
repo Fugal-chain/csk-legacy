@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CSK — Redirecting…</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <!--
+      GitHub Pages SPA / deep-link shim.
+      Pages serves this file for any path it can't resolve to a static file.
+      We capture the requested path and redirect to the app root with the
+      original route encoded in the query string, where a snippet in the app
+      (see <head> in layout) restores it via history.replaceState.
+
+      basePath segment count: the app is served under /csk-legacy/, so the
+      first path segment after the domain must be preserved.
+    -->
+    <script>
+      (function () {
+        // Number of path segments that belong to the repo base path.
+        // For https://<user>.github.io/csk-legacy/ this is 1.
+        var pathSegmentsToKeep = 1;
+
+        var l = window.location;
+        var segments = l.pathname.split("/").slice(1);
+        var base = "/" + segments.slice(0, pathSegmentsToKeep).join("/");
+        var route = segments.slice(pathSegmentsToKeep).join("/");
+
+        var redirect =
+          l.protocol +
+          "//" +
+          l.host +
+          base +
+          "/?/" +
+          route.replace(/&/g, "~and~") +
+          (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+          l.hash;
+
+        l.replace(redirect);
+      })();
+    </script>
+  </head>
+  <body>
+    <p style="font-family: sans-serif; color: #f7d102; background: #0a0d0a; padding: 24px;">
+      Redirecting to Chennai Super Kings…
+    </p>
+  </body>
+</html>

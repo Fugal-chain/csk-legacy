@@ -35,6 +35,19 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${anton.variable} ${sora.variable} ${mono.variable}`}>
+      <head>
+        {/*
+          GitHub Pages deep-link restorer. Pairs with public/404.html:
+          when Pages 404s a deep link (e.g. /csk-legacy/legends/), the 404 shim
+          redirects to /csk-legacy/?/legends and this snippet rewrites the URL
+          back to /csk-legacy/legends before Next hydrates the router.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var l=window.location;if(l.search[1]==="/"){var decoded=l.search.slice(1).split("&").map(function(s){return s.replace(/~and~/g,"&")}).join("?");window.history.replaceState(null,null,l.pathname.slice(0,-1)+decoded+l.hash)}})();`,
+          }}
+        />
+      </head>
       <body className="grain font-sans antialiased">{children}</body>
     </html>
   );
